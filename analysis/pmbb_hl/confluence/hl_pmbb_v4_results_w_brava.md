@@ -359,6 +359,7 @@ The five are `SIX1`, `GJB3`, `COCH`, `TMPRSS3`, `MYO6`.
 > **SAY —** *"And none of the five is significant on its own. Not one. This is a
 > statement about the ranking, and no gene here can be named as a finding."*
 
+**Figure:** `pmbb_hl_brava/phase_5/figures/clingen_brava.png`
 **Figure:** `synthesis/figures/annotation_comparison.png`
 
 > **SAY —** *"Then we did something harder. We re-ran the whole broad analysis under the
@@ -382,6 +383,11 @@ The five are `SIX1`, `GJB3`, `COCH`, `TMPRSS3`, `MYO6`.
 
 **This is the fourth thing that has failed to move this result**, after changing the PCA
 source, raising the PC counts, and adding deduplication before the combination.
+
+> **SAY —** *"And the BRaVa figure carries its own control in the bottom row. Same test,
+> same cohorts, run on synonymous variants — which carry no predicted consequence and
+> must not rank deafness genes. The top row has five in the top fifty; the bottom row
+> has none, and the first ClinGen gene does not turn up until past rank six hundred."*
 
 > **SAY —** *"And here is the part I would draw your attention to. Five genes under both
 > — but only three are the same ones."*
@@ -432,7 +438,8 @@ consequence, so it must not rank deafness genes. It does not: zero at the declar
 and tier in all three cohorts, and roughly the chance-expected count elsewhere
 (1 against 0.65 at depth 100 in EUR, p = 0.48).
 
-That matters because it rules out a **structural** artefact — batch, coverage or
+The bottom row of `clingen_brava.png` is that result. **That matters because it rules
+out a structural** artefact — batch, coverage or
 relatedness leaking through the null model — which would have produced an
 identical-looking enrichment and meant nothing. **No other check in this project would
 have caught it.** It was run in the same job array as the burden grid so it could not be
@@ -688,7 +695,8 @@ volunteer the slide.
 | 5 | `rare_variant/phase_5/figures/manhattan.png` |
 | 5 | `exwas/phase_5/figures/manhattan.png` |
 | 5 | `synthesis/figures/how_close.png` |
-| 6 | `rare_variant/phase_5/figures/clingen.png` |
+| 6 | `rare_variant/phase_5/figures/clingen.png` — our annotation, 9 cells |
+| 6 | `pmbb_hl_brava/phase_5/figures/clingen_brava.png` — BRaVa, with the synonymous control |
 | 6 | `synthesis/figures/annotation_comparison.png` |
 | 7 | `rare_variant/phase_5/figures/power.png` |
 | 7 | `exwas/phase_6/figures/power.png` |
