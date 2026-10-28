@@ -146,12 +146,10 @@ nothing.
 **Per gene — what a burden test actually sees — the median `pDM` Jaccard is 0.23, and
 10.3% of shared genes have no variant in common at all.**
 
-### BACKUP · *"What is BRaVa and why follow it?"*
-
-The rare-variant biobank consortium standard
-(`docs/papers/BRaVa annotation recommendations.pdf`). All of Us and UK Biobank annotate
-to it, so **if we want to replicate there, annotating as they do is what makes the
-results comparable** — otherwise any difference is unattributable.
+> **SAY —** *"And this is the table I would spend a minute on, because masks are
+> where a burden analysis is actually decided. Read it by evidence, not by mask — each
+> row is one piece of information about a variant, and the cell says which mask it ends
+> up in on each side."*
 
 **Read it by ingredient, not by mask** — that is where the two pipelines actually
 differ. Each row is one piece of evidence about a variant, and the cell says which mask
@@ -179,6 +177,18 @@ Three things this makes visible that a mask-by-mask table hides:
    side, CADD and LOFTEE on theirs. That is most of why the `pDM` Jaccard is 0.26.
 3. **Only REVEL is common ground**, and even there the thresholds differ enough to
    matter: we admit a band (0.5–0.773) that BRaVa excludes.
+
+> **SAY —** *"The row I would point at is `SpliceAI`. Both pipelines use it, at the same
+> threshold of nought-point-two — and it lands in a different mask. We call a
+> spliceogenic variant loss of function; BRaVa calls it protein-altering. Two hundred
+> and ninety thousand variants reach their `pDM` that way."*
+
+### BACKUP · *"What is BRaVa and why follow it?"*
+
+The rare-variant biobank consortium standard
+(`docs/papers/BRaVa annotation recommendations.pdf`). All of Us and UK Biobank annotate
+to it, so **if we want to replicate there, annotating as they do is what makes the
+results comparable** — otherwise any difference is unattributable.
 
 Neither is validated against the other here, and this arm cannot adjudicate it. **BRaVa's
 document is built on VEP 105 and predates AlphaMissense, so its absence is chronology,
