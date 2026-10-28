@@ -32,11 +32,18 @@ PHASE4 = HERE.parent / "phase_4/results"
 PMBB_HL = HERE.parent.parent / "pmbb_hl/rare_variant"
 FIG = HERE / "figures"
 COHORTS = ["combined", "EUR", "AFR"]
-SETS = [("burden", "pLOF / pDM burden"), ("synonymous", "synonymous — the control")]
+# Three rows now. burden_am is the presented arm (PREMISES.md 2026-10-28 addendum);
+# burden is pure BRaVa and carries the declared test; synonymous is the control. Read
+# top to bottom, the figure is the one-variable experiment: rows 1 and 2 differ by
+# AlphaMissense alone, and row 3 is what no signal looks like.
+SETS = [("burden", "BRaVa — pLOF / pDM"),
+        ("burden_am", "BRaVa + AlphaMissense"),
+        ("synonymous", "synonymous — the control")]
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
+FDR_LINE = "#6250d6"
 RED = "#c0392b"
 INK, INK_2, INK_3, SURFACE = "#1a1a19", "#5c5b55", "#8a8980", "#ffffff"
-SCOL = {"burden": BLUE, "synonymous": ORANGE}
+SCOL = {"burden": BLUE, "burden_am": AQUA, "synonymous": ORANGE}
 Q = 0.10
 
 
@@ -76,7 +83,7 @@ def main():
                        label="ClinGen Definitive/Strong")
 
             k = np.arange(1, n + 1)
-            ax.plot(k, -np.log10(k / n * Q), color=AQUA, lw=1.3, zorder=2,
+            ax.plot(k, -np.log10(k / n * Q), color=FDR_LINE, lw=1.3, zorder=2,
                     label=f"FDR boundary, q = {Q:g}")
             ax.axhline(-np.log10(bar), color=RED, lw=1.3, zorder=2,
                        label="Bonferroni, 0.05/genes")
@@ -106,13 +113,13 @@ def main():
     axes[0, 0].text(52, 0.25, "top 50", fontsize=7, color=INK_3)
     axes[0, 2].legend(loc="upper right", fontsize=7)
 
-    fig.suptitle("The same test under the BRaVa annotation — and the control that "
-                 "has to come out empty", fontsize=11.5, x=0.055, ha="left", y=1.0)
+    fig.suptitle("Adding AlphaMissense to BRaVa, with everything else held fixed — "
+                 "and the control", fontsize=11.5, x=0.055, ha="left", y=1.0)
     fig.text(0.055, 0.958,
-             "top row: known deafness genes still cluster at the top, on a mask set "
-             "sharing a fifth of our variants · bottom row: the same test on "
-             "synonymous variants, which carry no predicted consequence and must not "
-             "rank deafness genes — and do not",
+             "rows 1 and 2 differ by ONE rule \u2014 AlphaMissense \u2014 so any "
+             "difference between them is attributable to it and to nothing else \u00b7 "
+             "row 3 is synonymous variants, which carry no predicted consequence and "
+             "must not rank deafness genes \u2014 and do not",
              fontsize=8, color=INK_2, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     out = FIG / "clingen_brava.png"

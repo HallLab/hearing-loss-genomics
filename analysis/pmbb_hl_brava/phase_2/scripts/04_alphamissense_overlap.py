@@ -28,7 +28,13 @@ pipeline is being discussed. Against BRaVa's 0.773 the unique AlphaMissense cont
 is necessarily larger than against our own 0.5, and quoting one for the other would
 overstate or understate the case.
 
-Run as a 22-task array; 05_alphamissense_merge.py assembles it.
+IT COUNTS 41 MORE THAN THE MASK GAINS, and the reason is recorded rather than rounded
+away: this script does not drop variants whose SYMBOL is empty, and the mask builder
+does (45,534 genome-wide). Those variants have no gene to be assigned to, so they can be
+AlphaMissense-only and still never enter a mask. Predicted 320,458,
+built 320,417. Quote the built figure.
+
+Run as a 22-task array; the merge is done inline by the caller.
 """
 import json
 import sys
@@ -49,7 +55,7 @@ GNOMAD_POPS = ["gnomADe_AFR_AF", "gnomADe_AMR_AF", "gnomADe_EAS_AF",
                "gnomADe_NFE_AF", "gnomADe_SAS_AF"]
 NEED = ["#Uploaded_variation", "Consequence", "SYMBOL", "BIOTYPE", "LoF",
         "REVEL_score", "CADD_PHRED", "am_class", "am_pathogenicity",
-        "MANE_SELECT", "CANONICAL"] + GNOMAD_POPS
+        "SpliceAI_pred", "MANE_SELECT", "CANONICAL"] + GNOMAD_POPS
 
 
 def num(s):
@@ -59,6 +65,24 @@ def num(s):
         return float(s)
     except ValueError:
         return None
+
+
+def max_spliceai(s):
+    """Fields 1..4 of SYMBOL|DS_AG|DS_AL|DS_DG|DS_DL|DP_*. Reading 2..5 picks up a
+    POSITION and clears any threshold -- the mask builder was caught doing exactly
+    that, so the range check is kept here too."""
+    best = 0.0
+    for pred in str(s).split(","):
+        q = pred.split("|")
+        if len(q) >= 5:
+            for x in q[1:5]:
+                v = num(x)
+                if v is None:
+                    continue
+                if not 0.0 <= v <= 1.0:
+                    raise ValueError(f"SpliceAI score out of range: {v} in {pred!r}")
+                best = max(best, v)
+    return best
 
 
 def max_field(s):
@@ -113,6 +137,7 @@ def main(chrom):
                 "amp": num(f[I["am_pathogenicity"]]),
                 "rev": max_field(f[I["REVEL_score"]]),
                 "cadd": max_field(f[I["CADD_PHRED"]]),
+                "ds": max_spliceai(f[I["SpliceAI_pred"]]),
                 "gaf": max((num(f[i]) or 0.0) for i in gidx),
             }
 
@@ -141,10 +166,20 @@ def main(chrom):
         stats["revel_missing"] += r["rev"] is None
         stats["am_missing"] += r["am"] in ("", "-", None)
 
+        # ALREADY IN BRaVa'S pDM BY ANOTHER ROUTE. A variant AlphaMissense calls
+        # damaging may already be in that mask via SpliceAI (category 2b) or LOFTEE LC
+        # (2c). Adding the AM-only count to the mask size without subtracting these
+        # would overstate what AlphaMissense actually adds -- they are already there.
+        other_route = (r["ds"] >= 0.2) or (r["lof"] == "LC")
+
         # the cell the question turns on, at both REVEL thresholds
         if am and not (rb or cd):
             stats["am_only_vs_brava"] += 1
             genes_am_only.add(r["sym"])
+            if other_route:
+                stats["am_only_but_already_in_brava_pdm"] += 1
+            else:
+                stats["am_only_genuinely_new_to_brava"] += 1
         if am and not (ro or cd):
             stats["am_only_vs_ours_plus_cadd"] += 1
         if am and not ro:

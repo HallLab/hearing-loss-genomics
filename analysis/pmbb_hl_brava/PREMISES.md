@@ -108,6 +108,34 @@ differ.
 **Expected: a flat, boring result.** Recorded now so that a boring result is reported as
 the confirmation it is, rather than quietly dropped for being uninteresting.
 
+### Addendum, 2026-10-28 — a third mask set, and it becomes the presented one
+
+**Recorded after the declared test was answered**, like the AFR addendum above, and for
+the same reason: this is the circumstance pre-registration exists to constrain.
+
+Nikki Palmiero asked on 2026-10-28 whether AlphaMissense should be kept alongside REVEL
+and CADD rather than dropped when following BRaVa. Measured exome-wide before building
+anything: **320,417 variants** enter `pDM` that BRaVa's own gates never reach, a **44%**
+increase. The claim was correct and large enough to be worth an arm.
+
+**What this arm is for, and it is not the same as the other two.** Our annotation and
+BRaVa's differ in four ways at once — AlphaMissense, the REVEL threshold, CADD, and
+which transcripts are read — so a difference between them cannot be attributed to any
+one of those. **BRaVa and BRaVa+AM differ in exactly one rule.** This is the only
+controlled comparison in the project, and it is the one that answers the question asked.
+
+**Decision, 2026-10-28:** BRaVa+AM becomes the arm presented in
+`pmbb_hl/confluence/hl_pmbb_v4_results_w_brava.md`. The pure BRaVa numbers are kept in
+a backup section rather than deleted, because two things depend on them:
+
+- **the comparability argument.** All of Us and UK Biobank annotate to BRaVa. BRaVa+AM
+  is not that standard; it is our variant of it. Only the pure arm can be placed beside
+  a BRaVa-annotated replication without the difference being unattributable.
+- **the declared test.** P5 names the pure BRaVa arm, that test is computed and closed
+  at p = 7.83e-06, and a test cannot be re-declared onto a different mask after the
+  fact. **Anything BRaVa+AM produces is a secondary result**, generated after seeing the
+  first, and must be labelled as one.
+
 ## P5 — the expected outcome, and what counts as "survived"
 
 Stated in advance, because "the enrichment survived" is easy to rationalise afterwards.

@@ -41,7 +41,10 @@ PMBB_HL_MERGE = (HERE.parent.parent / "pmbb_hl/rare_variant/phase_4/scripts"
                  / "04_merge_results.py")
 # AFR added by the 2026-10-23 scope expansion (PREMISES.md addendum).
 COHORTS = ["combined", "EUR", "AFR"]
-SETS = {"burden": 9, "synonymous": 3}      # expected cells per gene, for the report
+# burden_am is the presented arm from 2026-10-28 (PREMISES.md addendum); burden is the
+# pure BRaVa standard, kept because the comparability argument and the declared test
+# both rest on it.
+SETS = {"burden": 9, "burden_am": 9, "synonymous": 3}
 CHROMS = range(1, 23)
 ALPHA = 0.05
 Q_BAR = 0.10
@@ -71,7 +74,7 @@ def in_flight():
         # BOTH job names. The AFR expansion runs under bv_afr, so checking only
         # bv_s2 would let the merge start while chr17 was still being written.
         live = []
-        for name in ("bv_s2", "bv_afr"):
+        for name in ("bv_s2", "bv_afr", "bv_am"):
             out = subprocess.run(["bjobs", "-J", name], capture_output=True,
                                  text=True, timeout=60).stdout
             live += [l for l in out.splitlines() if " RUN " in l or " PEND " in l]

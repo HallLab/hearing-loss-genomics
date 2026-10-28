@@ -155,17 +155,34 @@ nothing.
 differ. Each row is one piece of evidence about a variant, and the cell says which mask
 it lands in.
 
-| evidence | ours | BRaVa |
-|---|---|---|
-| seven exact LoF consequence terms | → **`pLOF`** | — LOFTEE decides instead |
-| LOFTEE **HC** | not used | → **`pLOF`** |
-| LOFTEE **LC** | not used | → **`pDM`** |
-| **`SpliceAI ≥ 0.2`** | → **`pLOF`** (rescues splice terms) | → **`pDM`** |
-| AlphaMissense P/LP | → **`pDM`** | **not used** |
-| REVEL | **≥ 0.5** → `pDM` | **≥ 0.773** → `pDM` |
-| CADD | **not used** | **≥ 28.1** → `pDM` |
-| transcripts read | **all rows**, max REVEL across them | **MANE Select**, else canonical |
-| frequency filter | internal MAF, applied at test time | **gnomAD broad-ancestry AF ≤ 0.01** |
+| evidence | ours | BRaVa | BRaVa + AM |
+|---|---|---|---|
+| seven exact LoF consequence terms | → **`pLOF`** | — LOFTEE decides instead | — |
+| LOFTEE **HC** | not used | → **`pLOF`** | → `pLOF` |
+| LOFTEE **LC** | not used | → **`pDM`** | → `pDM` |
+| **`SpliceAI ≥ 0.2`** | → **`pLOF`** (rescues splice terms) | → **`pDM`** | → `pDM` |
+| **AlphaMissense P/LP** | → **`pDM`** | **not used** | → **`pDM`** ← the only change |
+| REVEL | **≥ 0.5** → `pDM` | **≥ 0.773** → `pDM` | ≥ 0.773 → `pDM` |
+| CADD | **not used** | **≥ 28.1** → `pDM` | ≥ 28.1 → `pDM` |
+| transcripts read | **all rows**, max REVEL across them | **MANE Select**, else canonical | MANE Select, else canonical |
+| frequency filter | internal MAF, applied at test time | **gnomAD broad-ancestry AF ≤ 0.01** | gnomAD AF ≤ 0.01 |
+| | | | |
+| **`pDM` mask size** | **890,332** | **730,092** | **1,050,509** |
+| **`pLOF_pDM` mask size** | **1,340,936** | **968,989** | **1,289,406** |
+
+**The third column changes one row and nothing else.** Adding AlphaMissense to BRaVa's
+gates brings **320,417** variants into `pDM` that none of its predictors reach — `pDM`
+grows **44%**, `pLOF_pDM` **33%**. `pLOF` and
+the synonymous control are untouched, as they must be.
+
+That is net of double-counting: 326,810 variants are AlphaMissense-only
+against REVEL and CADD, but 6,352 already reach
+`pDM` through `SpliceAI` or LOFTEE LC. The mask sizes above are what was actually built,
+not a projection.
+
+**And our own mask leans on it just as heavily**: 285,798 of our
+`pDM` entries — 32% — come from
+AlphaMissense and would not survive REVEL ≥ 0.5 alone.
 
 Three things this makes visible that a mask-by-mask table hides:
 
@@ -293,14 +310,18 @@ has three cells, not nine — bilateral and tinnitus were not re-annotated.
 | cohort | | genes | min omnibus p | best gene | short by | min q |
 |---|---|---:|---:|---|---:|---:|
 | combined | ours | 17,943 | 2.88e-05 | `BPTF` | 10.3× | 0.198 |
-| combined | **BRaVa** | 16,742 | 2.33e-05 | **`PSG8`** | **7.8×** | 0.390 |
+| combined | BRaVa | 16,742 | 2.33e-05 | `PSG8` | 7.8× | 0.390 |
+| combined | **BRaVa + AM** | 16,766 | **4.35e-05** | **`PSG8`** | **14.6×** | 0.390 |
 | EUR | ours | 17,928 | 3.31e-05 | `GYS2` | 11.9× | 0.477 |
-| EUR | **BRaVa** | 16,697 | 1.77e-04 | **`PSG8`** | **59.0×** | 0.914 |
+| EUR | BRaVa | 16,697 | 1.77e-04 | `PSG8` | 59.0× | 0.914 |
+| EUR | **BRaVa + AM** | 16,740 | **2.14e-04** | **`PSG8`** | **71.7×** | 0.964 |
 | AFR | ours | 17,789 | 1.40e-05 | `CFH` | 5.0× | 0.248 |
-| AFR | **BRaVa** | 16,414 | 2.16e-05 | **`RNF149`** | **7.1×** | 0.202 |
+| AFR | BRaVa | 16,414 | 2.16e-05 | `RNF149` | 7.1× | 0.202 |
+| AFR | **BRaVa + AM** | 16,583 | **2.79e-05** | **`ACLY`** | **9.3×** | 0.463 |
 
-BRaVa's bar is `0.05 / 16,742` ≈ 2.99e-06 in combined — slightly looser, because it
-tests fewer genes. **Zero hits in either annotation, in any cohort.**
+Each arm's bar is `0.05 / genes it tested` — 2.79e-06 ours,
+2.99e-06 BRaVa, 2.98e-06 BRaVa + AM in combined.
+**Zero hits in any annotation, in any cohort.**
 
 > **SAY —** *"And look at the best gene. Ours are `BPTF`, `GYS2` and `CFH`. BRaVa's are
 > `PSG8`, `PSG8` and `RNF149`. Not one of the three survives the change of annotation —
@@ -407,16 +428,34 @@ The five are `SIX1`, `GJB3`, `COCH`, `TMPRSS3`, `MYO6`.
 > five-point-nine times ten to the minus six ours, seven-point-eight BRaVa's.
 > Essentially unchanged."*
 
-| cohort | ours: in top 50 | expected | p | BRaVa: in top 50 | expected | p |
-|---|---:|---:|---:|---:|---:|---:|
-| combined | 5 | 0.26 | 5.91e-06 | **5** | 0.27 | **7.83e-06** |
-| EUR | 2 | 0.26 | 2.78e-02 | **2** | 0.27 | **3.04e-02** |
-| AFR | 0 | 0.26 | 1.00e+00 | **1** | 0.28 | **2.45e-01** |
+| cohort | ours | BRaVa | **BRaVa + AM** |
+|---|---:|---:|---:|
+| combined | 5 (5.91e-06) | 5 (7.83e-06) | **3 (2.60e-03)** |
+| EUR | 2 (2.78e-02) | 2 (3.04e-02) | **3 (2.61e-03)** |
+| AFR | 0 (1.00e+00) | 1 (2.45e-01) | **1 (2.43e-01)** |
 
-The declared test is **combined** — fixed in `pmbb_hl_brava/PREMISES.md` P5 before the
-run. EUR holds at 2 under both. AFR has 0 under ours and 1 under BRaVa, neither
-significant, and AFR was added to that arm *after* the declared test was answered, so
-nothing there is a result.
+ClinGen Definitive/Strong genes in the top 50, 0.26–0.28 expected throughout.
+
+> **SAY —** *"And the third column is the one-variable experiment. BRaVa and BRaVa-plus-
+> AlphaMissense differ by exactly one rule, so any difference between them is down to
+> AlphaMissense and nothing else. It is the only controlled comparison we have — ours
+> against BRaVa differs in four things at once."*
+
+> **SAY —** *"What it shows is a trade, not an improvement. Combined drops from five
+> genes to three. EUR rises from two to three. The enrichment holds in every column, but
+> adding a predictor did not make it stronger."*
+
+**Why adding variants can weaken a burden signal.** AlphaMissense brings 320,417
+variants into `pDM` — a 44% increase. A burden test asks whether a gene's rare alleles
+are enriched in cases; adding alleles that are not enriched **dilutes** that. Where the
+ClinGen signal sat in a small, well-chosen variant set, a bigger set buries it. Where
+coverage was the limiting factor, it helps. Combined and EUR are those two cases.
+
+**The declared test is the pure BRaVa combined cell** — fixed in
+`pmbb_hl_brava/PREMISES.md` P5 before anything ran, computed at p = 7.83e-06, and
+closed. **A test cannot be re-declared onto a different mask after the fact**, so the
+BRaVa + AM column is a secondary result throughout, generated after the first was
+answered.
 
 **This is the fourth thing that has failed to move this result**, after changing the PCA
 source, raising the PC counts, and adding deduplication before the combination.

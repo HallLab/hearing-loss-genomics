@@ -45,7 +45,11 @@ TIERS = {"definitive_strong": ["Definitive", "Strong"],
          "plus_moderate": ["Definitive", "Strong", "Moderate"]}
 # AFR added by the 2026-10-23 scope expansion. It is NOT part of the declared test --
 # P5 names combined, and DECLARED_ARM below is unchanged.
+# burden_am_* are the presented arm; burden_* is pure BRaVa and carries the DECLARED
+# test, which DECLARED_ARM still names. A test cannot be re-declared onto a different
+# mask after the fact -- anything the AM arm produces is secondary.
 ARMS = ["burden_broad_combined", "burden_broad_EUR", "burden_broad_AFR",
+        "burden_am_broad_combined", "burden_am_broad_EUR", "burden_am_broad_AFR",
         "synonymous_broad_combined", "synonymous_broad_EUR",
         "synonymous_broad_AFR"]
 

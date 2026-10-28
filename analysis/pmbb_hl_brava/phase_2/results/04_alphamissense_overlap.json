@@ -12,9 +12,12 @@
     "revel_or_cadd_only": 178612,
     "both": 234080,
     "am_only_vs_brava": 326810,
+    "am_only_genuinely_new_to_brava": 320458,
     "am_only_vs_ours_plus_cadd": 227238,
-    "am_only_vs_our_revel": 285798
+    "am_only_vs_our_revel": 285798,
+    "am_only_but_already_in_brava_pdm": 6352
   },
+  "n_genes_with_am_only": 15389,
   "genes_with_am_only": [
     "-",
     "A1BG",
@@ -15405,6 +15408,5 @@
     "ZYX",
     "ZZEF1",
     "ZZZ3"
-  ],
-  "n_genes_with_am_only": 15389
+  ]
 }

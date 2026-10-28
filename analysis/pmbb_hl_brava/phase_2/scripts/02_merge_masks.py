@@ -31,15 +31,18 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
-BY_CHROM = HERE / "data/by_chrom"
-OUT = HERE / "results/masks"
+# Same flag as the builder, for the same reason: one merge, two mask sets, no copy
+# that could drift on a check.
+WITH_AM = "--with-am" in sys.argv
+BY_CHROM = HERE / ("data/by_chrom_am" if WITH_AM else "data/by_chrom")
+OUT = HERE / ("results/masks_am" if WITH_AM else "results/masks")
 MASKS = ["pLOF", "pDM", "pLOF_pDM", "synonymous"]
 CHROMS = range(1, 23)
 
 
 def in_flight():
     try:
-        out = subprocess.run(["bjobs", "-J", "bmasks"], capture_output=True,
+        out = subprocess.run(["bjobs", "-J", "bmasks_am" if WITH_AM else "bmasks"], capture_output=True,
                              text=True, timeout=60).stdout
     except (FileNotFoundError, subprocess.TimeoutExpired):
         return None
@@ -156,7 +159,7 @@ def main():
     # printed six zeros for statistics this builder never emits -- true, and completely
     # uninformative. Every key here is carried straight from 01_build_masks.py, so a
     # counter that stops being emitted shows up as a KeyError rather than as a zero.
-    COUNTERS = ["rows_in_cohort", "dropped_not_protein_coding", "dropped_no_symbol",
+    COUNTERS = (["cat2a_alphamissense_only"] if WITH_AM else []) + ["rows_in_cohort", "dropped_not_protein_coding", "dropped_no_symbol",
                 "dropped_not_mane_or_canonical", "rows_superseded",
                 "dropped_gnomad_common", "cat1_loftee_hc", "cat2a_revel_or_cadd",
                 "cat2b_spliceai", "cat2c_loftee_lc", "cat4_synonymous",
@@ -167,6 +170,7 @@ def main():
                  f"01_build_masks.py has stopped emitting counters this merge reports.")
     manifest = {"source": "release VEP, BRaVa annotation standard",
                 "standard": "docs/papers/BRaVa annotation recommendations.pdf",
+                "with_alphamissense": WITH_AM,
                 "annotation_rows_in_cohort": stats["rows_in_cohort"],
                 "counts": {k: stats[k] for k in COUNTERS},
                 "masks": {}}
@@ -184,7 +188,8 @@ def main():
         manifest["masks"][m] = {"genes": len(merged[m]), "entries": n}
         print(f"  {m:<10} {len(merged[m]):>6,} genes   {n:>9,} entries")
 
-    dest = HERE / "results/02_masks_manifest.json"
+    dest = HERE / ("results/02_masks_manifest_am.json" if WITH_AM
+                   else "results/02_masks_manifest.json")
     dest.write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"\nwritten: results/masks/, {dest.name}")
     print(f"\nBRaVa categories, genome-wide:")

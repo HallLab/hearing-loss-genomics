@@ -9,25 +9,22 @@
     "TMPRSS3"
   ],
   "in_top50_brava": [
-    "CEACAM16",
     "COCH",
-    "GJB3",
     "RIPOR2",
     "SIX1"
   ],
   "held": [
     "COCH",
-    "GJB3",
     "SIX1"
   ],
   "lost_by_brava": [
+    "GJB3",
     "MYO6",
     "TMPRSS3"
   ],
   "gained_by_brava": [
-    "CEACAM16",
     "RIPOR2"
   ],
-  "median_abs_rank_change": 3917.5,
+  "median_abs_rank_change": 2869.0,
   "clingen_list_size": 100
 }

@@ -63,9 +63,11 @@ def main():
     genes = sorted(set(cg[cg.best_classification.isin(["Definitive", "Strong"])].gene))
 
     ours = ranked(PMBB_HL / "phase_4/results/omnibus_broad_combined.tsv")
-    brava = ranked(BRAVA4 / "omnibus_burden_broad_combined.tsv")
+    ARM = "burden_am" if (BRAVA4 / "omnibus_burden_am_broad_combined.tsv").exists() \
+        else "burden"
+    brava = ranked(BRAVA4 / f"omnibus_{ARM}_broad_combined.tsv")
     oc = pd.read_csv(PMBB_HL / "phase_4/results/cells_broad_combined.tsv", sep="\t")
-    bc = pd.read_csv(BRAVA4 / "cells_burden_broad_combined.tsv", sep="\t")
+    bc = pd.read_csv(BRAVA4 / f"cells_{ARM}_broad_combined.tsv", sep="\t")
 
     rows = []
     for g in genes:

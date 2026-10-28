@@ -55,7 +55,13 @@ HERE = Path(__file__).resolve().parents[1]
 REL = Path("/static/PMBB/PMBB-Release-2026-4.0/Exome/vep_annotations")
 PLINK = Path("/project/hall/analysis/hearing-loss-genomics/analysis/elena"
              "/rarevariant_geneburden/plink_deduplicated")
-OUT = HERE / "data/by_chrom"
+# WITH_AM is the ONLY difference between the two mask sets this script can build.
+# It is a flag on one script rather than a second script, deliberately: the two must
+# differ in exactly one rule, and a near-copy would drift on some other line without
+# anyone noticing. The output directory and the manifest both record which was built.
+WITH_AM = "--with-am" in sys.argv
+OUT = HERE / ("data/by_chrom_am" if WITH_AM else "data/by_chrom")
+AM_DM = {"pathogenic", "likely_pathogenic"}
 
 # BRaVa 2a -- the protein-altering consequences the REVEL/CADD gate applies to. Narrower
 # than "anything missense-ish": the document lists these four kinds and no others.
@@ -73,7 +79,7 @@ GNOMAD_POPS = ["gnomADe_AFR_AF", "gnomADe_AMR_AF", "gnomADe_EAS_AF",
                "gnomADe_NFE_AF", "gnomADe_SAS_AF"]
 
 NEED = ["#Uploaded_variation", "Consequence", "SYMBOL", "BIOTYPE", "Feature",
-        "LoF", "REVEL_score", "CADD_PHRED", "SpliceAI_pred",
+        "LoF", "REVEL_score", "CADD_PHRED", "SpliceAI_pred", "am_class",
         "MANE_SELECT", "CANONICAL"] + GNOMAD_POPS
 
 
@@ -197,6 +203,7 @@ def main(chrom):
                            "revel": max_field(f[I["REVEL_score"]]),
                            "cadd": max_field(f[I["CADD_PHRED"]]),
                            "ds": max_spliceai(f[I["SpliceAI_pred"]]),
+                           "am": f[I["am_class"]],
                            "gaf": gnomad_max(f, gidx)}
 
     masks = {m: defaultdict(list) for m in ("pLOF", "pDM", "pLOF_pDM", "synonymous")}
@@ -215,6 +222,12 @@ def main(chrom):
                    or (r["cadd"] is not None and r["cadd"] >= CADD_GATE))):
             cat = "pDM"
             stats["cat2a_revel_or_cadd"] += 1
+        elif WITH_AM and r["cq"] & PROTEIN_ALTERING and r["am"] in AM_DM:
+            # The one added rule. Placed AFTER 2a so a variant both predictors call
+            # damaging is still counted as 2a -- the counter then reports what
+            # AlphaMissense contributes ALONE, which is the number in question.
+            cat = "pDM"
+            stats["cat2a_alphamissense_only"] += 1
         elif r["ds"] >= SPLICEAI_GATE:
             cat = "pDM"
             stats["cat2b_spliceai"] += 1
@@ -233,7 +246,8 @@ def main(chrom):
             masks["pLOF_pDM"][sym].append((mid, cat))
 
     OUT.mkdir(parents=True, exist_ok=True)
-    out = {"chrom": chrom, "stats": dict(stats), "masks": {}}
+    out = {"chrom": chrom, "with_alphamissense": WITH_AM,
+           "stats": dict(stats), "masks": {}}
     for m, genes in masks.items():
         path = OUT / f"{m}.chr{chrom}.txt"
         n = 0
@@ -254,6 +268,7 @@ def main(chrom):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit("usage: 01_build_masks.py <chrom 1-22>")
-    main(sys.argv[1])
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) != 1:
+        sys.exit("usage: 01_build_masks.py <chrom 1-22> [--with-am]")
+    main(args[0])
