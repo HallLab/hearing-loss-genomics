@@ -254,6 +254,36 @@ result ever approaches significance, this is the first thing to redo.**
 
 Bar: `0.05 / genes` ≈ 2.79e-06, plus FDR q < 0.10. **Zero hits under either.**
 
+### The same three broad cells under the BRaVa annotation
+
+**The table above is our own mask.** The BRaVa arm ran the broad phenotype only, so it
+has three cells, not nine — bilateral and tinnitus were not re-annotated.
+
+| cohort | | genes | min omnibus p | best gene | short by | min q |
+|---|---|---:|---:|---|---:|---:|
+| combined | ours | 17,943 | 2.88e-05 | `BPTF` | 10.3× | 0.198 |
+| combined | **BRaVa** | 16,742 | 2.33e-05 | **`PSG8`** | **7.8×** | 0.390 |
+| EUR | ours | 17,928 | 3.31e-05 | `GYS2` | 11.9× | 0.477 |
+| EUR | **BRaVa** | 16,697 | 1.77e-04 | **`PSG8`** | **59.0×** | 0.914 |
+| AFR | ours | 17,789 | 1.40e-05 | `CFH` | 5.0× | 0.248 |
+| AFR | **BRaVa** | 16,414 | 2.16e-05 | **`RNF149`** | **7.1×** | 0.202 |
+
+BRaVa's bar is `0.05 / 16,742` ≈ 2.99e-06 in combined — slightly looser, because it
+tests fewer genes. **Zero hits in either annotation, in any cohort.**
+
+> **SAY —** *"And look at the best gene. Ours are `BPTF`, `GYS2` and `CFH`. BRaVa's are
+> `PSG8`, `PSG8` and `RNF149`. Not one of the three survives the change of annotation —
+> which is the same thing section six says about the ClinGen genes, visible here in the
+> headline row."*
+
+> ⚠ **Note to self.** None of these six is a ClinGen gene and none is significant. The
+> top gene of a null ranking is the luckiest gene, not a candidate — do not let the
+> name get written down.
+
+**EUR is the one cell that moves a lot**, 11.9× to 59.0×. BRaVa's masks are smaller, so
+each gene carries fewer alleles and the arm has less to test. That is expected and is
+not a verdict on either annotation.
+
 **Figure:** `exwas/phase_5/figures/manhattan.png`
 
 > **SAY —** *"Common-variant ExWAS, same nine cells. Here each point is a variant. Best
