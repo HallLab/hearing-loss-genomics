@@ -153,17 +153,37 @@ The rare-variant biobank consortium standard
 to it, so **if we want to replicate there, annotating as they do is what makes the
 results comparable** — otherwise any difference is unattributable.
 
-Four differences from ours, each deliberate:
+**Read it by ingredient, not by mask** — that is where the two pipelines actually
+differ. Each row is one piece of evidence about a variant, and the cell says which mask
+it lands in.
 
-| | ours | BRaVa |
+| evidence | ours | BRaVa |
 |---|---|---|
-| `pLOF` | seven consequence terms + splice rescued at `SpliceAI ≥ 0.2` | **LOFTEE HC** — stricter; ours admits LoF in last exons, rescued splice sites, single-exon genes |
-| `pDM` | AlphaMissense P/LP, or REVEL ≥ 0.5 | REVEL ≥ 0.773, or **CADD ≥ 28.1**, or LOFTEE LC |
-| transcripts | **all rows**, max REVEL across them | **MANE Select**, else canonical |
-| frequency | internal MAF at test time | **gnomAD broad-ancestry AF ≤ 0.01** |
+| seven exact LoF consequence terms | → **`pLOF`** | — LOFTEE decides instead |
+| LOFTEE **HC** | not used | → **`pLOF`** |
+| LOFTEE **LC** | not used | → **`pDM`** |
+| **`SpliceAI ≥ 0.2`** | → **`pLOF`** (rescues splice terms) | → **`pDM`** |
+| AlphaMissense P/LP | → **`pDM`** | **not used** |
+| REVEL | **≥ 0.5** → `pDM` | **≥ 0.773** → `pDM` |
+| CADD | **not used** | **≥ 28.1** → `pDM` |
+| transcripts read | **all rows**, max REVEL across them | **MANE Select**, else canonical |
+| frequency filter | internal MAF, applied at test time | **gnomAD broad-ancestry AF ≤ 0.01** |
 
-Neither is validated against the other here, and this arm cannot adjudicate it. BRaVa's
-document predates AlphaMissense, so its omission is not a rejection.
+Three things this makes visible that a mask-by-mask table hides:
+
+1. **`SpliceAI` is used by both, at the same threshold, and lands in a different mask.**
+   We treat a spliceogenic variant as loss of function; BRaVa treats it as
+   protein-altering. Same evidence, different category — 290,651 variants in BRaVa's
+   `pDM` arrive this way.
+2. **Each pipeline uses a predictor the other ignores entirely** — AlphaMissense on our
+   side, CADD and LOFTEE on theirs. That is most of why the `pDM` Jaccard is 0.26.
+3. **Only REVEL is common ground**, and even there the thresholds differ enough to
+   matter: we admit a band (0.5–0.773) that BRaVa excludes.
+
+Neither is validated against the other here, and this arm cannot adjudicate it. **BRaVa's
+document is built on VEP 105 and predates AlphaMissense, so its absence is chronology,
+not rejection** — and we did not add it, because a BRaVa mask with one extra predictor
+is no longer the BRaVa standard, which is the whole reason the arm exists.
 
 ### BACKUP · *"What does `pDM` mean exactly?"*
 
