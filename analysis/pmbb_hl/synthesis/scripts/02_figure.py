@@ -150,9 +150,10 @@ def main():
     fig.text(0.062, 1.072, "the rare-variant arms land an order of magnitude closer "
              "than the common-variant ones, in every run",
              fontsize=9, color=INK_2, ha="left")
-    fig.text(0.062, 1.020, "the BRaVa series is the burden arm only, on combined and "
-             "EUR \u2014 the two cells where the ClinGen enrichment lives; its other "
-             "gaps are not results \u00b7 "
+    nb = len(raw.get("brava", {}).get("cells", {}))
+    fig.text(0.062, 1.020, f"the BRaVa series is the burden arm only, in all {nb} "
+             f"cohorts \u2014 the ExWAS has no mask, so an annotation standard cannot "
+             f"change it \u00b7 "
              "the original run\u2019s burden figure is its omnibus "
              "recomputed by our method \u2014 its delivered tables report per-cell "
              "p-values corrected within one MAF family, which is not the same quantity",

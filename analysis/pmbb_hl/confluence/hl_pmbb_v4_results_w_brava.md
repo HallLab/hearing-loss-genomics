@@ -22,7 +22,7 @@ plus a second annotation of the broad arm to the **BRaVa** standard
 > the bottom.
 >
 > **What is new since `hl_pmbb_v4_results`:** the BRaVa annotation arm, in §3 (what it
-> is), §5 (the figure now has 26 cells) and **§6, where it matters** — the enrichment
+> is), §5 (the figure now has 27 cells, and the broad results appear under both annotations) and **§6, where it matters** — the enrichment
 > survives a different annotation, and three of the five genes change.
 
 ---
@@ -30,7 +30,8 @@ plus a second annotation of the broad arm to the **BRaVa** standard
 ## 1 · The answer, before the detail
 
 > **SAY —** *"We ran both analyses, on three phenotypes, in three cohorts. Eighteen
-> cells. Nothing is significant in any of them — and we can now say exactly why, and
+> cells — twenty-seven once you count the original run and the BRaVa annotation of the
+> broad arm. Nothing is significant in any of them, and we can now say exactly why and
 > exactly what would change it."*
 
 > **SAY —** *"Three things came out of it that are worth your time: the pipeline
@@ -292,8 +293,8 @@ not a verdict on either annotation.
 
 **Figure:** `synthesis/figures/how_close.png`
 
-> **SAY —** *"This is the one figure to look at. Twenty-six cells — our eighteen, the
-> original run's six, and the BRaVa annotation's two — and the x-axis is how far each
+> **SAY —** *"This is the one figure to look at. Twenty-seven cells — our eighteen, the
+> original run's six, and the BRaVa annotation's three — and the x-axis is how far each
 > one fell short of its own bar. Everything is to the right of the line."*
 
 > **SAY —** *"The closest cell on the whole figure is the original run's burden in
@@ -376,10 +377,16 @@ The five are `SIX1`, `GJB3`, `COCH`, `TMPRSS3`, `MYO6`.
 > five-point-nine times ten to the minus six ours, seven-point-eight BRaVa's.
 > Essentially unchanged."*
 
-| | observed in top 50 | expected | p |
-|---|---:|---:|---:|
-| our annotation | 5 of 93 | 0.26 | **5.91e-06** |
-| **BRaVa annotation** | **5 of 92** | **0.27** | **7.83e-06** |
+| cohort | ours: in top 50 | expected | p | BRaVa: in top 50 | expected | p |
+|---|---:|---:|---:|---:|---:|---:|
+| combined | 5 | 0.26 | 5.91e-06 | **5** | 0.27 | **7.83e-06** |
+| EUR | 2 | 0.26 | 2.78e-02 | **2** | 0.27 | **3.04e-02** |
+| AFR | 0 | 0.26 | 1.00e+00 | **1** | 0.28 | **2.45e-01** |
+
+The declared test is **combined** — fixed in `pmbb_hl_brava/PREMISES.md` P5 before the
+run. EUR holds at 2 under both. AFR has 0 under ours and 1 under BRaVa, neither
+significant, and AFR was added to that arm *after* the declared test was answered, so
+nothing there is a result.
 
 **This is the fourth thing that has failed to move this result**, after changing the PCA
 source, raising the PC counts, and adding deduplication before the combination.
