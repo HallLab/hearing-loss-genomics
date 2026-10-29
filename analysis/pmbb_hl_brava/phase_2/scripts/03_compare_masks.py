@@ -32,7 +32,10 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parents[1]
 OURS = (HERE.parent.parent / "pmbb_hl/rare_variant/phase_2/results/masks")
-BRAVA = HERE / "results/masks"
+# Same flag as the builder and the merge, for the same reason: one script, two mask
+# sets, no copy that could drift on how a Jaccard is taken.
+WITH_AM = "--with-am" in sys.argv
+BRAVA = HERE / ("results/masks_am" if WITH_AM else "results/masks")
 CLINGEN = (HERE.parent.parent / "pmbb_hl/rare_variant/phase_5/data/clingen_hl_genes.tsv")
 OUT = HERE / "results"
 SHARED = ["pLOF", "pDM", "pLOF_pDM"]
@@ -65,7 +68,9 @@ def main():
     clingen = set(cg[cg.best_classification.isin(["Definitive", "Strong"])].gene)
 
     report = {"compared_against": "analysis/pmbb_hl (the current rebuild), "
-                                  "not pmbb_hl_v1", "masks": {}}
+                                  "not pmbb_hl_v1",
+              "brava_set": "BRaVa + AlphaMissense" if WITH_AM else "BRaVa",
+              "masks": {}}
     print(f"  {'mask':<10}{'genes ours':>12}{'genes BRaVa':>13}{'shared':>9}"
           f"{'Jaccard, all variants':>24}")
     per_gene = {}
@@ -130,8 +135,10 @@ def main():
     print(f"\n  synonymous control set: {len(syn):,} genes, "
           f"{report['synonymous_control']['variants']:,} variants")
 
-    (OUT / "03_mask_comparison.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(f"\nwritten: results/03_mask_comparison.json")
+    (OUT / ("03_mask_comparison_am.json" if WITH_AM
+            else "03_mask_comparison.json")).write_text(json.dumps(report, indent=2) + "\n")
+    print(f"\nwritten: results/03_mask_comparison"
+          f"{'_am' if WITH_AM else ''}.json")
 
 
 if __name__ == "__main__":

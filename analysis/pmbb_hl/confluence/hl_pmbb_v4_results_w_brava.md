@@ -137,14 +137,23 @@ nothing.
 > annotation the biobank consortia use. It is not a correction of ours; it is a
 > different set of choices, and the two masks agree about less than you would guess."*
 
-| mask | genes ours | genes BRaVa | variants in common |
-|---|---:|---:|---:|
-| `pLOF` | 17,841 | 15,726 | Jaccard **0.52** |
-| `pDM` | 17,623 | 16,603 | Jaccard **0.26** |
-| `pLOF_pDM` | 17,945 | 16,755 | Jaccard **0.44** |
+| mask | genes ours | genes BRaVa | Jaccard vs ours | genes BRaVa + AM | Jaccard vs ours |
+|---|---:|---:|---:|---:|---:|
+| `pLOF` | 17,841 | 15,726 | **0.52** | 15,726 | **0.52** |
+| `pDM` | 17,623 | 16,603 | **0.26** | 16,716 | **0.51** |
+| `pLOF_pDM` | 17,945 | 16,755 | **0.44** | 16,777 | **0.64** |
 
-**Per gene — what a burden test actually sees — the median `pDM` Jaccard is 0.23, and
-10.3% of shared genes have no variant in common at all.**
+**AlphaMissense is most of the gap.** Adding it back to BRaVa's gates nearly doubles the
+`pDM` agreement with our own mask — **0.26 to 0.51** — and the share of shared genes with
+**no variant in common** falls from 10.3% to 1.3%. `pLOF` does not move at all, which is
+the check that the flag changed only what it was meant to.
+
+Per gene — what a burden test actually sees — the median `pDM` Jaccard goes from
+**0.23** against pure BRaVa to **0.54** against BRaVa + AM.
+
+> **SAY —** *"And notice what that does not buy. BRaVa-plus-AlphaMissense agrees with
+> our mask twice as well as pure BRaVa does — and in section six it finds fewer ClinGen
+> genes in the top fifty, not more. Agreeing with us is not the same as working better."*
 
 > **SAY —** *"And this is the table I would spend a minute on, because masks are
 > where a burden analysis is actually decided. Read it by evidence, not by mask — each
