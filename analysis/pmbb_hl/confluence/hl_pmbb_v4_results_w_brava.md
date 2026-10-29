@@ -305,7 +305,8 @@ result ever approaches significance, this is the first thing to redo.**
 
 ## 5 · Results
 
-**Figure:** `rare_variant/phase_5/figures/manhattan.png`
+**Figure:** `rare_variant/phase_5/figures/manhattan.png` — **our annotation**, three
+phenotypes × three cohorts
 
 > **SAY —** *"Rare-variant burden, nine cells. Each point is a gene, not a variant — so
 > there are no peaks to look for. One high point alone is all a real signal would
@@ -325,10 +326,23 @@ result ever approaches significance, this is the first thing to redo.**
 
 Bar: `0.05 / genes` ≈ 2.79e-06, plus FDR q < 0.10. **Zero hits under either.**
 
-### The same three broad cells under the BRaVa annotation
+### The same three broad cells under the other two annotations
 
-**The table above is our own mask.** The BRaVa arm ran the broad phenotype only, so it
-has three cells, not nine — bilateral and tinnitus were not re-annotated.
+**Figure:** `pmbb_hl_brava/phase_5/figures/manhattan_annotations.png` — **broad only**,
+three annotations × three cohorts
+
+> **SAY —** *"Here is the same picture with the other axis held fixed. One phenotype,
+> three cohorts across, and the three annotations down the rows. Read down a column:
+> the people, the covariates, the GRM and the null model are identical, and only the
+> mask changes. Nothing reaches its bar in any of the nine."*
+
+**The table above is our own mask.** The BRaVa arms ran the broad phenotype only, so
+they have three cells each, not nine — bilateral and tinnitus were not re-annotated.
+
+> ℹ A panel may show two or three genes fewer than the table says were tested. Those
+> are genes with no entry in the position map — `SUMO2`, `DEFB130A`, `TRIM49D2` — which
+> cannot be placed on a chromosome axis. None is anywhere near a bar, and the figure
+> refuses to render if one that is ever gets dropped.
 
 | cohort | | genes | min omnibus p | best gene | short by | min q |
 |---|---|---:|---:|---|---:|---:|
@@ -346,10 +360,11 @@ Each arm's bar is `0.05 / genes it tested` — 2.79e-06 ours,
 2.99e-06 BRaVa, 2.98e-06 BRaVa + AM in combined.
 **Zero hits in any annotation, in any cohort.**
 
-> **SAY —** *"And look at the best gene. Ours are `BPTF`, `GYS2` and `CFH`. BRaVa's are
-> `PSG8`, `PSG8` and `RNF149`. Not one of the three survives the change of annotation —
-> which is the same thing section six says about the ClinGen genes, visible here in the
-> headline row."*
+> **SAY —** *"And look at the best gene — it is labelled on every panel. Ours are
+> `BPTF`, `GYS2` and `CFH`. BRaVa's are `PSG8`, `PSG8` and `RNF149`. Add AlphaMissense
+> and AFR changes again, to `ACLY`. Not one of ours survives a change of annotation,
+> which is the same thing section six says about the ClinGen genes — visible here in
+> the headline row, where it is harder to argue with."*
 
 > ⚠ **Note to self.** None of these six is a ClinGen gene and none is significant. The
 > top gene of a null ranking is the luckiest gene, not a candidate — do not let the
@@ -791,7 +806,8 @@ volunteer the slide.
 |---|---|
 | 2 | `synthesis/figures/pipeline.png` |
 | 4 | `rare_variant/phase_3/figures/variance.png` |
-| 5 | `rare_variant/phase_5/figures/manhattan.png` |
+| 5 | `rare_variant/phase_5/figures/manhattan.png` — our annotation, 9 cells |
+| 5 | `pmbb_hl_brava/phase_5/figures/manhattan_annotations.png` — three annotations, broad |
 | 5 | `exwas/phase_5/figures/manhattan.png` |
 | 5 | `synthesis/figures/how_close.png` |
 | 6 | `rare_variant/phase_5/figures/clingen.png` — our annotation, 9 cells |
