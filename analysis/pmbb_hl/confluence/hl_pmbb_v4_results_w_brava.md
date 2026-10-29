@@ -110,6 +110,13 @@ patients.
 > **SAY —** *"Each gene gets up to nine tests — three annotation masks crossed with
 > three frequency ceilings — and those nine are combined into one p-value per gene."*
 
+> ℹ **Three annotations appear in this section, in order.** Everything down to *"The
+> masks reproduce the first pass"* is **our own** — the replication annotation, the one
+> every result in §5 through §9 is built on unless a column says otherwise. The BRaVa
+> and BRaVa + AlphaMissense masks start after that and are used only in §6.
+
+### 3a · Our masks — the replication annotation
+
 | mask | definition | genes |
 |---|---|---:|
 | `pLOF` | seven exact consequence terms, **or** any other splice annotation with `SpliceAI ≥ 0.2` | 17,841 |
@@ -121,7 +128,7 @@ patients.
 > are what makes the gene list defensible, which is a different claim and the one worth
 > making."*
 
-### BACKUP · *"What were the three corrections?"*
+### BACKUP · *"What were the three corrections?"* — our masks
 
 | | count | what it fixes |
 |---|---:|---|
@@ -132,6 +139,13 @@ patients.
 The masks reproduce the first pass **md5-identical** on all three files, from a
 restructured implementation — which is the evidence the restructuring introduced
 nothing.
+
+---
+
+### 3b · The other two annotations — BRaVa, and BRaVa + AlphaMissense
+
+**Everything above this line is our own mask. Everything below is a different
+annotation of the same genotypes**, built to compare against rather than to replace it.
 
 > **SAY —** *"We also built the whole thing a second time, to the BRaVa standard — the
 > annotation the biobank consortia use. It is not a correction of ours; it is a
@@ -221,7 +235,7 @@ document is built on VEP 105 and predates AlphaMissense, so its absence is chron
 not rejection** — and we did not add it, because a BRaVa mask with one extra predictor
 is no longer the BRaVa standard, which is the whole reason the arm exists.
 
-### BACKUP · *"What does `pDM` mean exactly?"*
+### BACKUP · *"What does `pDM` mean exactly?"* — our masks, and BRaVa's too
 
 **"Probably damaging and not truncating."** The SAIGE group file carries one annotation
 per variant and gives `pLOF` precedence, so the 11,540 variants that are both enter the
