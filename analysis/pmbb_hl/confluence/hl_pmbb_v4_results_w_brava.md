@@ -495,34 +495,42 @@ closed. **A test cannot be re-declared onto a different mask after the fact**, s
 BRaVa + AM column is a secondary result throughout, generated after the first was
 answered.
 
-**This is the fourth thing that has failed to move this result**, after changing the PCA
-source, raising the PC counts, and adding deduplication before the combination.
+**Three things have now failed to move this result** — changing the PCA source, raising
+the PC counts, and adding deduplication before the combination. **Pure BRaVa is the
+fourth.** BRaVa + AlphaMissense is the first thing that did move it, and it moved the
+count rather than the conclusion: still enriched, at p = 2.60e-03 instead of 7.83e-06.
 
 > **SAY —** *"And the BRaVa figure carries its own control in the bottom row. Same test,
 > same cohorts, run on synonymous variants — which carry no predicted consequence and
 > must not rank deafness genes. The top row has five in the top fifty; the bottom row
 > has none, and the first ClinGen gene does not turn up until past rank six hundred."*
 
-> **SAY —** *"And here is the part I would draw your attention to. Five genes under both
-> — but only three are the same ones."*
+> **SAY —** *"And here is the part I would draw your attention to. Which genes get
+> there is not stable at all."*
 
-| rank | ours | | rank | BRaVa |
-|---:|---|---|---:|---|
-| 4 | `SIX1` | | 4 | `COCH` |
-| 16 | `GJB3` | | 13 | `SIX1` |
-| 23 | `COCH` | | 32 | `RIPOR2` |
-| 30 | `TMPRSS3` | | 39 | `CEACAM16` |
-| 35 | `MYO6` | | 43 | `GJB3` |
+Rank in the top 50, by annotation. **Seven genes reach one somewhere; two reach all
+three.**
 
-> **SAY —** *"`MYO6` and `TMPRSS3` drop out. `RIPOR2` and `CEACAM16` come in. And across
-> all ninety-two ClinGen genes ranked by both, the median one moves nearly four thousand
-> places out of seventeen thousand. Only four stay within a hundred."*
+| gene | ours | BRaVa | BRaVa + AM | |
+|---|---:|---:|---:|---|
+| `COCH` | 23 | 4 | **2** | in all three |
+| `SIX1` | 4 | 13 | **26** | in all three |
+| `GJB3` | 16 | 43 | — | |
+| `RIPOR2` | — | 32 | **33** | |
+| `TMPRSS3` | 30 | — | — | ours only |
+| `MYO6` | 35 | — | — | ours only |
+| `CEACAM16` | — | 39 | — | BRaVa only |
+
+> **SAY —** *"Only `COCH` and `SIX1` are there under all three annotations. Three of the
+> seven appear under exactly one. And across the ninety-two ClinGen genes ranked by
+> both, the median one moves nearly four thousand places out of seventeen thousand —
+> only four stay within a hundred."*
 
 > **SAY —** *"So the ranking reproduces and the names do not. That is the strongest
 > statement this result supports: the pipeline is detecting that known deafness genes,
 > as a class, carry more case-weighted rare variation than chance allows. It is not
 > detecting any particular gene — and anyone who took `COCH` and `MYO6` from the first
-> version took two genes, one of which does not reproduce."*
+> version took two genes, one of which does not reproduce under either of the others."*
 
 ### BACKUP · *"Why did `MYO6` fall so far?"*
 
