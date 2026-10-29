@@ -136,6 +136,36 @@ a backup section rather than deleted, because two things depend on them:
   fact. **Anything BRaVa+AM produces is a secondary result**, generated after seeing the
   first, and must be labelled as one.
 
+### Addendum, 2026-10-29 — bilateral and tinnitus, so the scope is not a hole
+
+**Recorded after the declared test was answered**, like the two addenda above.
+
+P3 fixed the scope at broad, and the reason given there still holds: broad was the only
+phenotype carrying a ClinGen enrichment under our own annotation, and a robustness test
+needs something to be robust about. But the replication arm reports **three** phenotypes
+and the BRaVa arms report **one**, which is the first asymmetry a careful reader will
+find in the write-up. Being able to answer with a table is worth more than being able to
+defend the omission.
+
+**Run:** bilateral HL and tinnitus, three cohorts, pure BRaVa and BRaVa+AM, plus the
+synonymous control for all six cells — 396 step-2 tasks, reusing the six null models
+already fitted in `pmbb_hl`. Nothing but the mask differs within a phenotype and cohort.
+
+**The control is included this time**, unlike the AFR expansion where the broad
+synonymous run already existed. It is not ceremony: tinnitus and bilateral carry fewer
+cases than broad, and a flat control is the only thing that separates *no signal* from
+*no power to produce one*.
+
+**Expected: nothing.** Our own annotation produced 0 ClinGen genes in the top 50 in both
+phenotypes in all three cohorts, against 0.26 expected, and no gene anywhere near a bar.
+Recorded now so that a null is reported as the answer it is.
+
+**This cannot change the declared test.** P5 names pure BRaVa on broad combined, top 50;
+that test is computed, reported and closed at p = 7.83e-06. Everything in this expansion
+is **descriptive**. If some cell produces a small p it is a hypothesis generated after
+seeing other results, labelled as one wherever it appears, and it does not become a
+finding because it appeared in a table.
+
 ## P5 — the expected outcome, and what counts as "survived"
 
 Stated in advance, because "the enrichment survived" is easy to rationalise afterwards.

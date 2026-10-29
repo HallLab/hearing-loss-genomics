@@ -10,10 +10,18 @@ p-values even slightly differently would contaminate the comparison with its own
 arithmetic, and the difference would be invisible because both numbers would look
 reasonable.
 
-TWO SETS, ONE PASS
+THREE SETS, ONE PASS
 
   burden      the pLOF/pDM grid -- 3 masks x 3 MAF = 9 cells per gene
+  burden_am   the same grid with AlphaMissense added to pDM
   synonymous  the control -- 1 mask x 3 MAF = 3 cells per gene
+
+AND EVERY PHENOTYPE PRESENT ON DISK, not just broad. The declared scope was broad alone
+(PREMISES.md P3); bilateral and tinnitus were added on 2026-10-29 so that the page could
+answer "where are those?" with a table. The phenotypes are DISCOVERED rather than listed
+so that a cell which failed to run cannot be silently skipped by a hardcoded loop -- and
+the three declared broad arms are required by name, so a discovery that finds nothing
+refuses instead of writing an empty report.
 
 The synonymous set is merged by the same code and judged against the same bars. It is
 expected to produce nothing (PREMISES.md P4); running it through a separate path would
@@ -41,6 +49,11 @@ PMBB_HL_MERGE = (HERE.parent.parent / "pmbb_hl/rare_variant/phase_4/scripts"
                  / "04_merge_results.py")
 # AFR added by the 2026-10-23 scope expansion (PREMISES.md addendum).
 COHORTS = ["combined", "EUR", "AFR"]
+# broad first, because it is the declared phenotype and the one every figure reads.
+PHENOTYPES = ["broad", "bilateral", "tinnitus"]
+# Present or not, these must exist: they are the arms the Confluence page reports.
+REQUIRED = {f"{s}_broad_{c}" for s in ("burden", "burden_am", "synonymous")
+            for c in COHORTS}
 # burden_am is the presented arm from 2026-10-28 (PREMISES.md addendum); burden is the
 # pure BRaVa standard, kept because the comparability argument and the declared test
 # both rest on it.
@@ -74,13 +87,30 @@ def in_flight():
         # BOTH job names. The AFR expansion runs under bv_afr, so checking only
         # bv_s2 would let the merge start while chr17 was still being written.
         live = []
-        for name in ("bv_s2", "bv_afr", "bv_am"):
+        for name in ("bv_s2", "bv_afr", "bv_am", "bv_oth"):
             out = subprocess.run(["bjobs", "-J", name], capture_output=True,
                                  text=True, timeout=60).stdout
             live += [l for l in out.splitlines() if " RUN " in l or " PEND " in l]
     except (FileNotFoundError, subprocess.TimeoutExpired):
         return None
     return live
+
+
+def tags_for(sub):
+    """Which (phenotype, cohort) cells of this set actually ran, in a fixed order.
+
+    Read off the directory tree rather than assumed, because the two are not the same
+    cross product: the broad arms ran in three separate submissions and the other two
+    phenotypes in a fourth. A hardcoded loop over phenotypes would either crash on an
+    arm that was never submitted or, worse, quietly omit one that was."""
+    found = []
+    for pheno in PHENOTYPES:
+        for cohort in COHORTS:
+            tag = f"{pheno}_{cohort}"
+            d = STEP2 / sub / tag
+            if d.is_dir() and any(d.glob(f"{tag}_chr*.txt")):
+                found.append(tag)
+    return found
 
 
 def load(sub, tag):
@@ -102,11 +132,17 @@ def main():
     if live:
         sys.exit(f"REFUSING: {len(live)} step 2 tasks still in flight.")
     OUT.mkdir(parents=True, exist_ok=True)
+    have = {f"{sub}_{tag}" for sub in SETS for tag in tags_for(sub)}
+    missing = sorted(REQUIRED - have)
+    if missing:
+        sys.exit(f"REFUSING: the declared broad arms are not on disk: "
+                 f"{', '.join(missing)}. Discovery found {len(have)} arms; writing a "
+                 f"report without the arms the write-up reports would make the merge "
+                 f"look successful.")
     report = {"arms": {}, "acat_source": str(PMBB_HL_MERGE)}
 
     for sub, expect_cells in SETS.items():
-        for cohort in COHORTS:
-            tag = f"broad_{cohort}"
+        for tag in tags_for(sub):
             key = f"{sub}_{tag}"
             d = load(sub, tag)
 
@@ -160,13 +196,16 @@ def main():
     (OUT / "03_merge.json").write_text(json.dumps(report, indent=2) + "\n")
     print(f"\nwritten: results/omnibus_*.tsv, cells_*.tsv, 03_merge.json")
 
-    syn = [report["arms"][k] for k in report["arms"] if k.startswith("synonymous")]
-    if any(a["bonferroni_hits"] or a["fdr_hits"] for a in syn):
-        print("\n  *** THE SYNONYMOUS CONTROL IS NOT FLAT. PREMISES.md P4 expected "
-              "nothing here. Something structural separates cases from controls, and "
-              "no other check in this project would have caught it.")
+    syn = {k: v for k, v in report["arms"].items() if k.startswith("synonymous")}
+    noisy = [k for k, a in syn.items() if a["bonferroni_hits"] or a["fdr_hits"]]
+    if noisy:
+        print(f"\n  *** THE SYNONYMOUS CONTROL IS NOT FLAT in {', '.join(noisy)}. "
+              f"PREMISES.md P4 expected nothing here. Something structural separates "
+              f"cases from controls, and no other check in this project would have "
+              f"caught it.")
     else:
-        print("\n  synonymous control: flat, as PREMISES.md P4 expected")
+        print(f"\n  synonymous control: flat in all {len(syn)} arms, as PREMISES.md "
+              f"P4 expected")
 
 
 if __name__ == "__main__":

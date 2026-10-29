@@ -1,0 +1,125 @@
+#!/bin/bash
+#BSUB -J bv_oth[1-396]
+#BSUB -q epistasis_normal
+#BSUB -n 4
+#BSUB -M 16000
+#BSUB -R "select[mem>=16000] rusage[mem=16000]"
+#BSUB -W 8:00
+#BSUB -o /project/hall/analysis/hearing-loss-genomics/analysis/pmbb_hl_brava/phase_4/logs/oth.%J.%I.out
+#BSUB -e /project/hall/analysis/hearing-loss-genomics/analysis/pmbb_hl_brava/phase_4/logs/oth.%J.%I.err
+#
+# Phase 4 (BRaVa + BRaVa/AM), step 2 -- the OTHER TWO PHENOTYPES. 396 tasks.
+#
+#     1-132   burden       bilateral, tinnitus x 3 cohorts x 22 chromosomes
+#   133-264   burden_am    the same grid with AlphaMissense added to pDM
+#   265-396   synonymous   the control, same grid
+#
+# WHY THIS EXISTS. The Confluence write-up presents BRaVa and BRaVa+AM on BROAD only,
+# because PREMISES.md P3 fixed the scope there before the run: broad was the only
+# phenotype where the ClinGen enrichment existed under our own annotation, and a
+# robustness test is only meaningful where there is something to be robust. That is a
+# defensible scope and it is also an obvious hole to anyone reading the page: the
+# replication arm reports three phenotypes and the BRaVa arms report one. This fills
+# the hole with numbers instead of with the argument.
+#
+# THIS IS NOT A NEW HYPOTHESIS AND CANNOT BECOME ONE. P5 names broad combined, top 50,
+# and that test is computed, reported and closed. Everything here is descriptive: it
+# says what the BRaVa masks do to bilateral and tinnitus, so that the answer to "where
+# are those?" is a table rather than a sentence. Nothing in it can promote a result.
+#
+# NO STEP 1. The null model is logit P(case) = XB + b with b ~ N(0, tau*GRM). It depends
+# on the phenotype, the covariates and the relatedness -- not on the mask. The six
+# models needed here (bilateral and tinnitus x 3 cohorts) were fitted in pmbb_hl and are
+# reused byte-for-byte, which is what makes the comparison clean: within one phenotype
+# and cohort, the people, the covariates, the GRM and the null model are identical
+# across all three annotations, so only the mask can explain a difference.
+#
+# THE CONTROL IS INCLUDED THIS TIME, unlike the AFR expansion where the broad synonymous
+# run already existed. Tinnitus has 131 cases; at that count a burden test is mostly
+# reading noise, and a flat synonymous arm is the only way to tell "no signal" from "no
+# power to produce one". Running it in the same array means a forgotten control cannot
+# be mistaken for a passed one.
+#
+# MEMORY IS 16G, NOT 64G, and that is not a change of method. The 66-task broad array
+# peaked at 849 MB across every chromosome and cohort; step 2's footprint is set by the
+# sample count and the largest gene, neither of which a phenotype changes. 16G is ~19x
+# the observed peak and schedules 396 tasks in a fraction of the wall time.
+#
+set -euo pipefail
+module load apptainer/1.4.1
+SIF=/project/hall/tools/saige/1.5.0/saige_1.5.0.sif
+RSCRIPT=/app/.pixi/envs/default/bin/Rscript
+B=/project/hall/analysis/hearing-loss-genomics/analysis/pmbb_hl_brava/phase_4
+GENO=/project/hall/analysis/hearing-loss-genomics/analysis/elena/rarevariant_geneburden/plink_deduplicated
+# inherited, deliberately -- see above
+STEP1=/project/hall/analysis/hearing-loss-genomics/analysis/pmbb_hl/rare_variant/phase_4/results/step1
+OUT=${B}/results/step2
+
+PHENOS=(bilateral tinnitus)
+COHORTS=(combined EUR AFR)
+I=$(( LSB_JOBINDEX - 1 ))
+
+if [ ${I} -lt 264 ]; then
+  if [ ${I} -lt 132 ]; then
+    SET=burden
+    GROUPDIR=${B}/data/masks_by_chrom
+    W=${I}
+  else
+    SET=burden_am
+    GROUPDIR=${B}/data/masks_am_by_chrom
+    W=$(( I - 132 ))
+  fi
+  ANNO="pLOF,pDM,pLOF:pDM"
+else
+  SET=synonymous
+  GROUPDIR=${B}/data/syn_by_chrom
+  ANNO="synonymous"
+  W=$(( I - 264 ))
+fi
+
+PHENO=${PHENOS[$(( W / 66 ))]}
+W2=$(( W % 66 ))
+COHORT=${COHORTS[$(( W2 / 22 ))]}
+CHR=$(( W2 % 22 + 1 ))
+TAG=${PHENO}_${COHORT}
+
+PLINK=${GENO}/chr${CHR}_deduplicated
+MODEL=${STEP1}/${TAG}/${TAG}.rda
+VARRATIO=${STEP1}/${TAG}/${TAG}.varianceRatio.txt
+GROUPFILE=${GROUPDIR}/chr${CHR}.txt
+RESULT=${OUT}/${SET}/${TAG}/${TAG}_chr${CHR}.txt
+
+# A REFUSAL, not a fallback. If a null model is absent the honest outcome is a failed
+# task: step 2 with the wrong .rda would run to completion and produce a plausible
+# p-value for the wrong phenotype.
+for F in ${PLINK}.bed ${MODEL} ${VARRATIO} ${GROUPFILE}; do
+  [ -s "${F}" ] || { echo "MISSING: ${F}" >&2; exit 1; }
+done
+mkdir -p ${OUT}/${SET}/${TAG}
+
+echo "task ${LSB_JOBINDEX}/396 -- ${SET} ${TAG} chr${CHR}  ($(( $(wc -l < ${GROUPFILE}) / 2 )) genes)"
+echo "start : $(date)"
+
+apptainer exec -B /project -B /static ${SIF} ${RSCRIPT} \
+  /usr/local/bin/step2_SPAtests.R \
+  --bedFile=${PLINK}.bed --bimFile=${PLINK}.bim --famFile=${PLINK}.fam \
+  --chrom=${CHR} \
+  --GMMATmodelFile=${MODEL} \
+  --varianceRatioFile=${VARRATIO} \
+  --groupFile=${GROUPFILE} \
+  --SAIGEOutputFile=${RESULT} \
+  --minMAF=0 \
+  --maxMAF_in_groupTest=0.0001,0.001,0.01 \
+  --minMAC=1 \
+  --annotation_in_groupTest="${ANNO}" \
+  --LOCO=FALSE \
+  --is_Firth_beta=TRUE \
+  --is_single_in_groupTest=FALSE \
+  --is_output_moreDetails=TRUE \
+  --is_no_weight_in_groupTest=TRUE \
+  --is_overwrite_output=TRUE
+
+N=$(( $(wc -l < ${RESULT}) - 1 ))
+[ "${N}" -gt 0 ] || { echo "REFUSING: ${SET} ${TAG} chr${CHR} produced no rows" >&2; exit 1; }
+echo "${SET} ${TAG} chr${CHR}: ${N} rows"
+echo "done : $(date)"
