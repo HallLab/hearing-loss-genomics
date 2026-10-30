@@ -852,6 +852,90 @@ volunteer the slide.
 
 ---
 
+## BACKUP · B2 — *"what about `CX3CR1`?"*
+
+Asked on 2026-10-30. `CX3CR1` is the fractalkine receptor and appears in the cochlear
+macrophage / age-related hearing loss literature, so it is a reasonable thing to ask
+about. **It is tested in all 36 arms and it is not a result.**
+
+### Where it lands in the declared arm — broad combined
+
+| annotation | rank | omnibus *p* |
+|---|---:|---:|
+| ours | 3,233 / 17,943 | 0.211 |
+| BRaVa | 3,629 / 16,742 | 0.249 |
+| BRaVa + AM | 11,848 / 16,766 | 0.794 |
+| **synonymous — the control** | **1,941 / 16,776** | **0.119** |
+
+**The control ranks it higher than any of the three real masks do.** That is the whole
+answer, and it is worth giving in that form. In broad AFR it is starker: our mask puts
+`CX3CR1` at rank 9,152 (*p* = 0.55), the synonymous mask at rank **951** (*p* = 0.051).
+A gene that the no-consequence control likes better than the real masks is a gene the
+data has no opinion about.
+
+### Its best cell anywhere, and why it is not evidence
+
+Best across all 27 burden arms: **bilateral EUR, our annotation, rank 83 of 17,921,
+*p* = 4.57e-03, q = 0.939.** That is **1,639× short** of its Bonferroni bar.
+
+It comes from one cell — `pLOF`, max MAF 1e-04:
+
+| | alleles | AF |
+|---|---:|---:|
+| cases | **4** / 5,094 | 7.9e-04 |
+| controls | 7 / 75,192 | 9.3e-05 |
+
+An 8.4-fold ratio **built on four case alleles.** One carrier either way moves that *p*
+by an order of magnitude. And in the same cohort the gene's `pDM` cells run the other
+way entirely — **0 case alleles in all three of them**, against 17 to 26 in controls.
+§7's power argument applies to this gene exactly as it does to `FBXO25`.
+
+### The annotation detail worth knowing
+
+**`CX3CR1` has no `pLOF` variants at all under BRaVa.**
+
+| | pLOF | pDM |
+|---|---:|---:|
+| ours | **10** | 21 |
+| BRaVa | **0** | 10 |
+| BRaVa + AM | **0** | 25 |
+
+LOFTEE high-confidence calls none of the ten our term matching calls. So the gene has
+nine cells under our mask and only three under BRaVa's — with no `pLOF`, the `pLOF;pDM`
+group is identical to `pDM` and the merge collapses it. **The one cell that produces
+`CX3CR1`'s best *p* does not exist outside our own annotation.**
+
+### Common variants
+
+Two variants in the gene's window clear ExWAS QC. The better is `rs3732379`, the
+classic **V249I** missense (AlphaMissense `likely_benign`):
+
+| | tinnitus EUR |
+|---|---|
+| *p* | 0.024 — **479,000× short** of 5e-08 |
+| AF cases / controls | 0.298 / 0.282 |
+| BETA | +0.080 |
+
+A 1.6-percentage-point frequency difference on a variant carried by more than a quarter
+of the cohort.
+
+### Framing
+
+> **SAY, if asked —** *"We tested it. In the declared analysis it sits at rank three
+> thousand of eighteen thousand, and the synonymous control ranks it higher than the
+> real mask does. Its best number anywhere rests on four case alleles and comes from a
+> mask category that disappears when we annotate to the BRaVa standard. If `CX3CR1` is
+> real in hearing loss, this cohort cannot see it."*
+
+`CX3CR1` is **not** on the ClinGen Definitive/Strong list, so it never entered the
+enrichment test in §6 — it is neither a hit nor a miss there.
+
+Numbers: `rare_variant/phase_4/results/{omnibus,cells}_<pheno>_<cohort>.tsv`,
+`pmbb_hl_brava/phase_4/results/` for the BRaVa arms, and
+`exwas/phase_4/results/merged_<pheno>_<cohort>.tsv` for the two common variants.
+
+---
+
 ## Things not to say
 
 | don't | do |
