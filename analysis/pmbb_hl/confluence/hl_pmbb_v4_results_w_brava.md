@@ -336,8 +336,10 @@ three annotations × three cohorts
 > the people, the covariates, the GRM and the null model are identical, and only the
 > mask changes. Nothing reaches its bar in any of the nine."*
 
-**The table above is our own mask.** The BRaVa arms ran the broad phenotype only, so
-they have three cells each, not nine — bilateral and tinnitus were not re-annotated.
+**The table above is our own mask.** The **figure** is broad only, so it has three cells
+per annotation rather than nine. The BRaVa arms themselves now cover all three
+phenotypes — bilateral and tinnitus were re-annotated and run on 2026-10-29, and they
+are tabulated two subsections below.
 
 > ℹ A panel may show two or three genes fewer than the table says were tested. Those
 > are genes with no entry in the position map — `SUMO2`, `DEFB130A`, `TRIM49D2` — which
@@ -373,6 +375,64 @@ Each arm's bar is `0.05 / genes it tested` — 2.79e-06 ours,
 **EUR is the one cell that moves a lot**, 11.9× to 59.0×. BRaVa's masks are smaller, so
 each gene carries fewer alleles and the arm has less to test. That is expected and is
 not a verdict on either annotation.
+
+### The other two phenotypes, same three annotations
+
+Run 2026-10-29 so that this page is not three phenotypes wide on our mask and one
+phenotype wide on BRaVa's. There is no figure for these — only the tables below and the
+backup page `findings_brava_other_phenotypes.md`.
+
+**Bilateral HL**
+
+| cohort | | genes | min omnibus p | best gene | short by | min q |
+|---|---|---:|---:|---|---:|---:|
+| combined | ours | 17,941 | 2.06e-05 | `PCBD1` | 7.4× | 0.239 |
+| combined | BRaVa | 16,736 | 5.15e-05 | `MCC` | 17.2× | 0.861 |
+| combined | **BRaVa + AM** | 16,763 | **5.15e-05** | **`MCC`** | **17.3×** | 0.751 |
+| EUR | ours | 17,921 | 6.33e-06 | `FBXO25` | 2.3× | 0.113 |
+| EUR | BRaVa | 16,688 | 9.66e-05 | `SIPA1L2` | 32.2× | 0.619 |
+| EUR | **BRaVa + AM** | 16,733 | **6.99e-05** | **`CSE1L`** | **23.4×** | 0.716 |
+| AFR | ours | 17,778 | 1.46e-05 | `IGSF9` | 5.2× | 0.259 |
+| AFR | BRaVa | 16,388 | 5.85e-05 | `ACD` | 19.2× | 0.742 |
+| AFR | **BRaVa + AM** | 16,566 | **3.93e-05** | **`ACD`** | **13.0×** | 0.652 |
+
+**Tinnitus**
+
+| cohort | | genes | min omnibus p | best gene | short by | min q |
+|---|---|---:|---:|---|---:|---:|
+| combined | ours | 17,940 | 1.91e-05 | `CTNNA3` | 6.9× | 0.343 |
+| combined | BRaVa | 16,738 | 2.91e-05 | `DBH` | 9.7× | 0.277 |
+| combined | **BRaVa + AM** | 16,763 | **3.72e-05** | **`CELF6`** | **12.5×** | 0.505 |
+| EUR | ours | 17,923 | 6.75e-05 | `FXYD3` | 24.2× | 0.712 |
+| EUR | BRaVa | 16,691 | 8.61e-05 | `TNFRSF10C` | 28.8× | 0.737 |
+| EUR | **BRaVa + AM** | 16,736 | **8.92e-05** | **`TNFRSF10C`** | **29.8×** | 0.648 |
+| AFR | ours | 17,777 | 4.11e-05 | `POLD1` | 14.6× | 0.496 |
+| AFR | BRaVa | 16,387 | 5.88e-05 | `TRMT13` | 19.3× | 0.634 |
+| AFR | **BRaVa + AM** | 16,562 | **1.20e-04** | **`KCNJ4`** | **39.7×** | 0.829 |
+
+Each arm's bar is `0.05 / genes it tested`, as above — in combined, 2.79e-06 ours,
+2.99e-06 BRaVa, 2.98e-06 BRaVa + AM.
+**Zero hits in either phenotype, in any annotation, in any cohort.** With the broad table
+above, that is **27 rare-variant arms and no hit in any of them.**
+
+> **SAY —** *"We ran bilateral and tinnitus under both BRaVa masks too. Same answer, and
+> it was the same answer before we changed the mask. The one thing worth pointing at is
+> the bilateral EUR row: `FBXO25` at two-point-three is the closest of all twenty-seven
+> arms we ran, and it is under OUR annotation. Re-annotating to BRaVa pushes that cohort
+> out to thirty-two-fold and twenty-three-fold short. BRaVa does not rescue `FBXO25` and
+> does not produce anything to replace it."*
+
+**No gene is top under all three annotations in any of these six cells.** Three cells
+have a gene holding across two — `MCC`, `ACD`, `TNFRSF10C` — and every time it is the
+two BRaVa masks agreeing with each other, which differ by a single rule. That is the
+same instability the broad row shows, and the same reason §6 gives for not writing down
+the name of a top gene in a null ranking.
+
+> ℹ The ClinGen enrichment does **not** appear on either phenotype under any annotation:
+> four of the eighteen arms put a single listed gene in a top 50 against 0.26 expected,
+> *p* ≈ 0.24, and the other fourteen put none. The enrichment is specific to broad, under
+> all three annotations — which is the opposite of what an annotation artefact would look
+> like. Numbers on the backup page.
 
 **Figure:** `exwas/phase_5/figures/manhattan.png`
 
