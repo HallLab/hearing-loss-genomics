@@ -1,0 +1,40 @@
+{
+  "arms": {
+    "bc": {
+      "combined": {
+        "analysable": 33936,
+        "written": 33932,
+        "dropped_for_missing": 4,
+        "cases": 3465,
+        "controls": 30467,
+        "n_pcs": 11
+      },
+      "EUR": {
+        "analysable": 22207,
+        "written": 22204,
+        "dropped_for_missing": 3,
+        "cases": 2531,
+        "controls": 19673,
+        "n_pcs": 15
+      },
+      "AFR": {
+        "analysable": 9403,
+        "written": 9403,
+        "dropped_for_missing": 0,
+        "cases": 792,
+        "controls": 8611,
+        "n_pcs": 16
+      }
+    },
+    "bc_crep": {
+      "combined": {
+        "analysable": 36380,
+        "written": 36376,
+        "dropped_for_missing": 4,
+        "cases": 4453,
+        "controls": 31923,
+        "n_pcs": 11
+      }
+    }
+  }
+}

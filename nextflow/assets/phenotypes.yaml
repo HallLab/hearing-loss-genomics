@@ -1,0 +1,106 @@
+# The phenotype catalog. What a phenotype IS; the run sheet says what to run on it.
+#
+# Every entry here is a translation of a rule the project already ran by hand, and the
+# source is named beside it. A change to a rule is a change to a result: B2 is
+# golden-tested against those runs.
+#
+# GRAMMAR (v1, deliberately small -- ARCHITECTURE.md section 3)
+#
+#   a code reference     {vocabulary, code, match}
+#     vocabulary         phecodeX | phecode12 | icd_observation | registry
+#     code               one string or a list
+#     match              exact (default) | descendants | prefix
+#                          descendants  "SO_396" matches SO_396 and SO_396.*   ^SO_396($|\.)
+#                          prefix       "SO_39"  matches anything starting so   ^SO_39
+#
+#   a rule               any_of: [refs]         one event matching any ref counts
+#                        same_date: [refs]      every ref matched on the SAME date counts
+#                        min_distinct_dates     how many distinct dates must count
+#
+#   a phenotype          population   restrict who can be a case or control (sex)
+#                        case         a rule
+#                        controls     exclude: a code set -- anyone with ANY event in it
+#                                     on any date is not a control
+#                        assert       subset_of: <phenotype>   refuse if not
+#                        report       overlap_with: <phenotype>  measured, recorded
+#
+# SEMANTICS, the same for every phenotype
+#   - In a `dated` vocabulary, rows with an empty date are dropped before anything else.
+#     (Inherited: both 01_cohorts.py scripts do this first, so a diagnosis with no date
+#     never excludes a control. tests/ carries a person who exists only to pin this.)
+#   - An undated vocabulary (registry) is membership: it excludes from the controls
+#     whatever its date, and it can never make a case -- a case needs distinct dates.
+#   - Case-rule matches on >= 1 but < min_distinct_dates dates: EXCLUDED, never control.
+#   - Controls: population minus anyone with any event in controls.exclude, and minus
+#     anyone with any event the case rule matches. The second clause is redundant for
+#     every phenotype below (their case codes sit inside their exclude set) and exists
+#     so that a new entry cannot forget it.
+
+vocabularies:
+  phecodeX:        {source: conditions_phecode_x,  dated: true}
+  phecode12:       {source: conditions_phecode_12, dated: true}
+  icd_observation: {source: observation,           dated: true}   # OMOP observation, ICD source values
+  registry:        {source: cancer_registries,     dated: false}  # one code per registry file
+
+code_sets:
+  # pmbb_hl/rare_variant/phase_1/scripts/00_extract_release_tables.sh:
+  # SO_39x from phecodeX, and tinnitus (388.3x, H93.1x) from observation.
+  ear_family:
+    - {vocabulary: phecodeX,        code: SO_39,              match: prefix}
+    - {vocabulary: icd_observation, code: ["388.3", "H93.1"], match: prefix}
+
+  # pmbb_hl_brava_posctl/phase_1/scripts/01_cohorts.py: any 174.x row, or the
+  # breast tumour registry (phenotype_cancer_brca).
+  breast_any:
+    - {vocabulary: phecode12, code: "174",  match: descendants}
+    - {vocabulary: registry,  code: breast}
+
+phenotypes:
+
+  # pmbb_hl -- cases_broad()
+  hl_broad:
+    case:
+      any_of:
+        - {vocabulary: phecodeX, code: SO_396, match: descendants}
+      min_distinct_dates: 2
+    controls: {exclude: ear_family}
+
+  # pmbb_hl -- cases_bilateral(). The same-date rule is the point: phecodeX splits type
+  # and laterality into separate rows, and the looser reading gives 4,029 cases, not 3,164.
+  hl_bilateral:
+    case:
+      same_date:
+        - {vocabulary: phecodeX, code: SO_396.2}
+        - {vocabulary: phecodeX, code: SO_396.8}
+      min_distinct_dates: 2
+    controls: {exclude: ear_family}
+    assert:
+      - {subset_of: hl_broad}
+
+  # pmbb_hl -- cases_tinnitus(). The observation source is not optional: it holds 25,094
+  # of the 28,110 tinnitus events in PMBB v4.
+  tinnitus:
+    case:
+      any_of:
+        - {vocabulary: phecodeX,        code: SO_397,             match: descendants}
+        - {vocabulary: icd_observation, code: ["388.3", "H93.1"], match: prefix}
+      min_distinct_dates: 2
+    controls: {exclude: ear_family}
+    report:
+      - {overlap_with: hl_broad}
+
+  # pmbb_hl_brava_posctl -- female breast cancer, phecode 1.2 as in Park 2021.
+  breast_cancer_female:
+    population: {sex: female}
+    case:
+      any_of:
+        - {vocabulary: phecode12, code: ["174.1", "174.11"]}
+      min_distinct_dates: 2
+    controls: {exclude: breast_any}
+
+# Named filters a run-sheet row can apply to a phenotype's population. A filtered unit
+# is the unfiltered one minus these people, and nothing else -- B2 asserts it.
+sample_filters:
+  # Sampled via the Penn Cancer Risk Evaluation Program. Exclude for cancer phenotypes:
+  # unaffected BRCA carriers among them bias the controls.
+  no_crep: {column: crep_highrisk_flag, equals: 0}

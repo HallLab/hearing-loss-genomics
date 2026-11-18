@@ -1,0 +1,137 @@
+{
+  "arms": {
+    "burden_bc_combined": {
+      "genes": 16709,
+      "cells": 144478,
+      "duplicate_cells_dropped": 5897,
+      "expected_cells_per_gene": 9,
+      "min_omnibus_p": 0.0,
+      "best_gene": "BRCA2",
+      "bonferroni_bar": 2.992399305763361e-06,
+      "bonferroni_hits": 3,
+      "fdr_hits": 3
+    },
+    "burden_bc_EUR": {
+      "genes": 16614,
+      "cells": 140952,
+      "duplicate_cells_dropped": 8526,
+      "expected_cells_per_gene": 9,
+      "min_omnibus_p": 0.0,
+      "best_gene": "BRCA2",
+      "bonferroni_bar": 3.009510051763573e-06,
+      "bonferroni_hits": 3,
+      "fdr_hits": 5
+    },
+    "burden_bc_AFR": {
+      "genes": 16324,
+      "cells": 130334,
+      "duplicate_cells_dropped": 15186,
+      "expected_cells_per_gene": 9,
+      "min_omnibus_p": 5.314082507368312e-13,
+      "best_gene": "BRCA2",
+      "bonferroni_bar": 3.062974761087969e-06,
+      "bonferroni_hits": 2,
+      "fdr_hits": 2
+    },
+    "burden_bc_crep_combined": {
+      "genes": 16712,
+      "cells": 144740,
+      "duplicate_cells_dropped": 5662,
+      "expected_cells_per_gene": 9,
+      "min_omnibus_p": 0.0,
+      "best_gene": "BRCA2",
+      "bonferroni_bar": 2.9918621349928198e-06,
+      "bonferroni_hits": 3,
+      "fdr_hits": 4
+    },
+    "burden_am_bc_combined": {
+      "genes": 16750,
+      "cells": 145119,
+      "duplicate_cells_dropped": 5653,
+      "expected_cells_per_gene": 9,
+      "min_omnibus_p": 0.0,
+      "best_gene": "BRCA2",
+      "bonferroni_bar": 2.985074626865672e-06,
+      "bonferroni_hits": 3,
+      "fdr_hits": 4
+    },
+    "burden_am_bc_EUR": {
+      "genes": 16698,
+      "cells": 142039,
+      "duplicate_cells_dropped": 8270,
+      "expected_cells_per_gene": 9,
+      "min_omnibus_p": 0.0,
+      "best_gene": "BRCA2",
+      "bonferroni_bar": 2.9943705833033896e-06,
+      "bonferroni_hits": 2,
+      "fdr_hits": 5
+    },
+    "burden_am_bc_AFR": {
+      "genes": 16540,
+      "cells": 133056,
+      "duplicate_cells_dropped": 15031,
+      "expected_cells_per_gene": 9,
+      "min_omnibus_p": 5.314082507368312e-13,
+      "best_gene": "BRCA2",
+      "bonferroni_bar": 3.0229746070133014e-06,
+      "bonferroni_hits": 2,
+      "fdr_hits": 2
+    },
+    "burden_am_bc_crep_combined": {
+      "genes": 16752,
+      "cells": 145362,
+      "duplicate_cells_dropped": 5428,
+      "expected_cells_per_gene": 9,
+      "min_omnibus_p": 0.0,
+      "best_gene": "BRCA2",
+      "bonferroni_bar": 2.984718242597899e-06,
+      "bonferroni_hits": 3,
+      "fdr_hits": 4
+    },
+    "synonymous_bc_combined": {
+      "genes": 16766,
+      "cells": 50288,
+      "duplicate_cells_dropped": 0,
+      "expected_cells_per_gene": 3,
+      "min_omnibus_p": 6.65574828990767e-05,
+      "best_gene": "FNDC3A",
+      "bonferroni_bar": 2.9822259334367174e-06,
+      "bonferroni_hits": 0,
+      "fdr_hits": 0
+    },
+    "synonymous_bc_EUR": {
+      "genes": 16742,
+      "cells": 50210,
+      "duplicate_cells_dropped": 0,
+      "expected_cells_per_gene": 3,
+      "min_omnibus_p": 3.9379130468253365e-05,
+      "best_gene": "NECAP2",
+      "bonferroni_bar": 2.986501015410345e-06,
+      "bonferroni_hits": 0,
+      "fdr_hits": 0
+    },
+    "synonymous_bc_AFR": {
+      "genes": 16693,
+      "cells": 49860,
+      "duplicate_cells_dropped": 0,
+      "expected_cells_per_gene": 3,
+      "min_omnibus_p": 3.162493613467765e-05,
+      "best_gene": "YDJC",
+      "bonferroni_bar": 2.9952674773857308e-06,
+      "bonferroni_hits": 0,
+      "fdr_hits": 0
+    },
+    "synonymous_bc_crep_combined": {
+      "genes": 16767,
+      "cells": 50292,
+      "duplicate_cells_dropped": 0,
+      "expected_cells_per_gene": 3,
+      "min_omnibus_p": 9.173435235804162e-05,
+      "best_gene": "EQTN",
+      "bonferroni_bar": 2.9820480706148986e-06,
+      "bonferroni_hits": 0,
+      "fdr_hits": 0
+    }
+  },
+  "acat_source": "/project/hall/analysis/hearing-loss-genomics/analysis/pmbb_hl/rare_variant/phase_4/scripts/04_merge_results.py"
+}

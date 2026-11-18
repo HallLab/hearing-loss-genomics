@@ -1,0 +1,120 @@
+{
+  "primary": {
+    "set": "burden",
+    "arm": "bc_combined",
+    "gene": "BRCA2",
+    "omnibus_p": 0.0,
+    "bar": 2.992399305763361e-06,
+    "rank": 1,
+    "plof_beta_positive": true,
+    "park_p": 1.72e-07
+  },
+  "VERDICT": "VALIDATED",
+  "controls": {
+    "synonymous_brca_not_significant": true,
+    "synonymous_exome_flat": true
+  },
+  "arms": {
+    "burden_bc_combined": {
+      "genes": 16709,
+      "bar": 2.992399305763361e-06,
+      "lambda": 0.797,
+      "bonferroni_hits": [
+        "BRCA2",
+        "BRCA1",
+        "CHEK2"
+      ]
+    },
+    "burden_bc_EUR": {
+      "genes": 16614,
+      "bar": 3.009510051763573e-06,
+      "lambda": 0.847,
+      "bonferroni_hits": [
+        "BRCA2",
+        "BRCA1",
+        "CHEK2"
+      ]
+    },
+    "burden_bc_AFR": {
+      "genes": 16324,
+      "bar": 3.062974761087969e-06,
+      "lambda": 0.703,
+      "bonferroni_hits": [
+        "BRCA2",
+        "BRCA1"
+      ]
+    },
+    "burden_bc_crep_combined": {
+      "genes": 16712,
+      "bar": 2.99186213499282e-06,
+      "lambda": 0.785,
+      "bonferroni_hits": [
+        "BRCA2",
+        "CHEK2",
+        "PALB2"
+      ]
+    },
+    "burden_am_bc_combined": {
+      "genes": 16750,
+      "bar": 2.985074626865672e-06,
+      "lambda": 0.781,
+      "bonferroni_hits": [
+        "BRCA2",
+        "BRCA1",
+        "CHEK2"
+      ]
+    },
+    "burden_am_bc_EUR": {
+      "genes": 16698,
+      "bar": 2.9943705833033896e-06,
+      "lambda": 0.835,
+      "bonferroni_hits": [
+        "BRCA2",
+        "BRCA1"
+      ]
+    },
+    "burden_am_bc_AFR": {
+      "genes": 16540,
+      "bar": 3.0229746070133014e-06,
+      "lambda": 0.739,
+      "bonferroni_hits": [
+        "BRCA2",
+        "BRCA1"
+      ]
+    },
+    "burden_am_bc_crep_combined": {
+      "genes": 16752,
+      "bar": 2.984718242597899e-06,
+      "lambda": 0.788,
+      "bonferroni_hits": [
+        "BRCA2",
+        "CHEK2",
+        "PALB2"
+      ]
+    },
+    "synonymous_bc_combined": {
+      "genes": 16766,
+      "bar": 2.982225933436717e-06,
+      "lambda": 0.866,
+      "bonferroni_hits": []
+    },
+    "synonymous_bc_EUR": {
+      "genes": 16742,
+      "bar": 2.986501015410345e-06,
+      "lambda": 0.915,
+      "bonferroni_hits": []
+    },
+    "synonymous_bc_AFR": {
+      "genes": 16693,
+      "bar": 2.9952674773857308e-06,
+      "lambda": 0.973,
+      "bonferroni_hits": []
+    },
+    "synonymous_bc_crep_combined": {
+      "genes": 16767,
+      "bar": 2.9820480706148986e-06,
+      "lambda": 0.861,
+      "bonferroni_hits": []
+    }
+  }
+}

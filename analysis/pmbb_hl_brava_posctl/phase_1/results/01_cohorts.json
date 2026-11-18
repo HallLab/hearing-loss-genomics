@@ -1,0 +1,82 @@
+{
+  "release": "PMBB-Release-2026-4.0",
+  "women": 36924,
+  "case_codes": [
+    "174.1",
+    "174.11"
+  ],
+  "min_dates": 2,
+  "cases_all": 4453,
+  "cases_in_registry": 3056,
+  "excluded_one_date": 481,
+  "excluded_other": 63,
+  "controls_all": 31927,
+  "arms": {
+    "bc": {
+      "cases": 3465,
+      "controls": 30471,
+      "analysable": 33936,
+      "crep_dropped_cases": 988,
+      "crep_dropped_controls": 1456,
+      "by_ancestry": {
+        "AFR": {
+          "cases": 792,
+          "controls": 8611
+        },
+        "AMR": {
+          "cases": 34,
+          "controls": 561
+        },
+        "EAS": {
+          "cases": 60,
+          "controls": 742
+        },
+        "EUR": {
+          "cases": 2531,
+          "controls": 19676
+        },
+        "SAS": {
+          "cases": 28,
+          "controls": 509
+        },
+        "UNK": {
+          "cases": 20,
+          "controls": 372
+        }
+      }
+    },
+    "bc_crep": {
+      "cases": 4453,
+      "controls": 31927,
+      "analysable": 36380,
+      "crep_dropped_cases": 0,
+      "crep_dropped_controls": 0,
+      "by_ancestry": {
+        "AFR": {
+          "cases": 863,
+          "controls": 8654
+        },
+        "AMR": {
+          "cases": 46,
+          "controls": 576
+        },
+        "EAS": {
+          "cases": 77,
+          "controls": 745
+        },
+        "EUR": {
+          "cases": 3397,
+          "controls": 21054
+        },
+        "SAS": {
+          "cases": 40,
+          "controls": 523
+        },
+        "UNK": {
+          "cases": 30,
+          "controls": 375
+        }
+      }
+    }
+  }
+}
