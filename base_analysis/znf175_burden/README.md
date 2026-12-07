@@ -34,6 +34,13 @@ no covariates. It is in `results/znf175_burden_by_mask.tsv`.
 | 01 | `01_f17_pca.sh` (LSF) | Freeze17 ships no PCA, ancestry or relatedness, so this builds all three. Common SNPs, LD-pruned (17,567) → F17 PCA (20 PCs). Joint PCA with labelled v4 exomes (6,048 shared SNPs) gives ancestry. KING 0.0884 gives the unrelated set. |
 | 02 | `02_model_input.py` | Labels + covariates + per-mask allele counts → `data/model_<rel>.tsv`. F17 ancestry = kNN (k = 15, ≥ 80% agreement) against v4's HapMap3-based classes. Gives EUR 8,738 / AFR 2,241, against Park's 8,198 / 2,172 after QC. |
 | 03 | `03_firth.R` | Firth (logistf, R 4.5) per stratum and joint; CMH exact; ACAT. |
+| 04 | `04_plot_counts_stats.py` | `results/znf175_burden_counts_stats.png`: carriers among cases/controls per release, with OR (95% CI), p and ACAT p. |
+| 05 | `05_plot_acat_components.py` | `results/znf175_burden_acat_components.png`: the p of each BRaVa component (pLOF, pDM, pLOF+pDM) next to their ACAT. |
+
+**Frequency cut.** Each mask uses one gnomAD-based cut: Park ≤ 0.1% in gnomAD v2 AFR and NFE; BRaVa ≤ 1%
+max continental AF in gnomAD v4. Unlike SAIGE-GENE+ in `analysis/pmbb_hl_brava`, there are no
+cohort-MAF bins (0.01% / 0.1% / 1%). They were left out on purpose: with 4–8 carrier cases, splitting
+by bin would only move K700fs (v4 MAF ≈ 0.027%) in or out of the strictest bin.
 
 Covariate sources:
 - **v2/v3/v4:** the release's exome PCs, Class and 3rd-degree-unrelated list.
@@ -45,7 +52,7 @@ p from the primary model (Firth EUR+AFR, penalised LR):
 
 | release | cases / controls | carrier cases (Park) | **Park pLOF** | **BRaVa (ACAT)** | **BRaVa + AM (ACAT)** |
 |---|--:|--:|--:|--:|--:|
-| **Freeze17** | 120 / 7,913 | 4 | **2.4e-5** (OR 23, 95% CI 6.7–67) | **5.4e-6** | 0.018 |
+| **Freeze17** | 120 / 7,913 | 4 | **2.4e-5** (OR 23, 95% CI 6.7–67) | **5.3e-6** | 0.018 |
 | v2.0 | 770 / 35,026 | 5 | 0.0097 (OR 4.0, 1.5–8.8) | 0.021 | 0.33 |
 | v3.0 | 1,632 / 42,808 | 6 | 0.17 (OR 1.9, 0.75–3.8) | 0.29 | 0.92 |
 | v4.0 | 2,279 / 51,276 | 8 | 0.10 (OR 1.9, 0.87–3.6) | 0.36 | 0.68 |
